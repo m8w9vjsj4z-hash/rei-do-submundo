@@ -1,7 +1,7 @@
 :root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* coluna única de celular, barra de abas fixa embaixo */
-:root{color-scheme:dark;--bg:#0c1112;--card:#172022;--line:#33474a;--fg:#f4ecde;--mute:#a6b4b3;--teal:#4cc4aa;--gold:#efc96a;--red:#ee7480;--ink:#06120f;
---disp:Anton,Impact,sans-serif;--body:Inter,system-ui,sans-serif}
+:root{color-scheme:light;--bg:#e8eef4;--card:#fff;--line:#14213d;--fg:#14213d;--mute:#4a5878;--teal:#1d4ed8;--gold:#8a5a00;--red:#b4231f;--ink:#fff;--sol:#ffc53d;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Bricolage Grotesque',system-ui,sans-serif}
 body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body)}
 #app{max-width:480px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
 h1,h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;margin:0;line-height:1.1;text-wrap:balance}
@@ -45,3 +45,49 @@ nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:
 .casa{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
 .chips .stat{font-size:12px}.caido{filter:grayscale(1)}
 body.letrona #app,body.letrona #nav{zoom:1.18}
+
+/* identidade Laje Alta: muro caiado, azulejo azul, placa pintada */
+h1,h2{font-weight:800;text-transform:none;letter-spacing:-.02em}
+h2{border-bottom:4px solid var(--sol);align-self:flex-start}
+button,.card,input,.map,.casa,.hero{border-radius:4px}
+button,.card{border:2px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+button:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline-color:var(--teal)}
+.go{background:var(--sol);border-color:var(--line);color:var(--fg)}
+.sel{border-color:var(--teal);background:#dbe6ff}
+.money{font-weight:800;color:var(--teal)}
+.bar{background:#fff;border:2px solid var(--line);border-radius:0;height:14px}
+.chip{border-radius:2px;background:var(--sol);border-color:var(--line);color:var(--fg)}
+.chip.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.hero{background:linear-gradient(transparent 30%,#14213de6),url(../images/cria.webp) center/cover;color:#fff;border:2px solid var(--line)}
+.hero .mute,.hero .gold,.hero .teal{color:#fff}
+nav{background:var(--fg);border-top:4px solid var(--sol)}
+nav button{border:0;box-shadow:none;color:#c5d0e8}
+nav button[aria-current="true"]{background:var(--sol);color:var(--fg);box-shadow:none;border-radius:4px}
+.map{background:#cfe0ee}.map text{fill:#14213d;stroke:#fff}
+#fx.promo{background:#14213df2;color:var(--sol)}#fx.alert{color:#fff}
+#toast{color:#fff;border-radius:4px}
+.feed button{box-shadow:none}
+.placa{background:var(--teal);color:#fff;border:2px solid var(--line);box-shadow:inset 0 0 0 4px var(--teal),inset 0 0 0 6px #fff;padding:16px;text-align:center}
+.placa .money{color:var(--sol);margin:6px 0}
+.medidores{display:grid;grid-template-columns:1fr 1fr;gap:14px}.medidores b{float:right}.medidores .quente i{background:var(--red)}
+.atalho{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-height:64px}
+.atalho span{grid-row:span 2;font-size:24px}.atalho b{grid-column:2}.atalho small{grid-column:2;color:var(--mute)}.atalho span+b:last-child{grid-row:span 2}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atalho>span{width:40px;height:40px;display:grid;place-items:center;background:var(--fg);color:var(--sol);border-radius:4px}
+button:not(.go):not(.atalho),.card{border-width:1px;border-color:#b9c4d8;box-shadow:0 2px 0 #b9c4d8}
+.sel{border-color:var(--teal)!important}
+.card>button{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.leg{display:inline-block;width:10px;height:10px;background:var(--c);margin:0 4px}
+.map{border:2px solid var(--line)}.map text{font-size:11px;font-weight:800;stroke-width:4px}
+nav button{box-shadow:none!important}
+.map.real{height:60vh;min-height:320px;z-index:0}.rotulo{font:800 12px var(--body);color:#14213d;border:2px solid #14213d;border-radius:4px}
+/* padrão único */
+#app{gap:14px}
+.card{padding:0 14px 14px;overflow:hidden}.card>:first-child{margin-top:14px}
+.card>h2:first-child{margin:0 -14px;padding:10px 14px;border:0;align-self:stretch;background:var(--fg);color:#fff;font-size:18px}
+#app button{min-height:48px}
+.arte{width:56px;height:42px;flex:none;vertical-align:middle;margin-right:10px;padding:2px 4px;background:var(--fg);border-radius:4px;fill:none;stroke:var(--sol);stroke-width:2.500;stroke-linejoin:round;stroke-linecap:round}
+.arte{width:92px;height:56px;background:radial-gradient(circle at 50% 35%,#f4f8ff,#c9d6e8);border:1px solid #9fb0c8;fill:initial;stroke:none;padding:2px}
+.av{box-shadow:0 0 0 2px var(--line),0 0 0 4px var(--sol)}.av.gr{margin:4px}
+.who{gap:12px}.who .av{width:60px;height:60px}.card:has(.who){border-left:5px solid var(--teal)}.hero{min-height:240px}.hero h1{font-size:52px}
