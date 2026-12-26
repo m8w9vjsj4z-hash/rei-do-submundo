@@ -1,0 +1,20 @@
+/* ilustrações em SVG: aço, polímero, madeira e pintura com luz em cima */
+const G_=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${G_('aco','#e4ebf2','#8593a6','#3b4556')}${G_('pol','#6b7280','#2b303b','#12151c')}${G_('mad','#d8904e','#8e4f26','#4e2812')}${G_('verm','#ff7a5c','#d32f2f','#7c1418')}${G_('azul','#7fb2ff','#1d4ed8','#10286e')}${G_('prata','#fff','#b9c3d0','#6a7688')}</defs></svg>`);
+const p=(d,f,x='')=>`<path d="${d}" fill="url(#${f})" ${x}/>`,l=(d,c='#fff',w=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity=".6"/>`,
+ roda=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#151922"/><circle cx="${x}" cy="${y}" r="${r*.58}" fill="url(#prata)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="#2b303b"/>`;
+const revolver=cabo=>p('M46 16h62v9H74v3H46z','aco')+p('M22 17l8-5h20v20H30l-9-4z','aco')+p('M34 17h17v12H34z','prata','rx="3"')+l('M36 21h13M36 25h13','#2b303b',1.6)+p('M22 27l13 3 2 6-9 24q-9 3-17-2l8-20z',cabo)+l('M38 33q2 11 15 8l3-10','#3b4556',3)+l('M44 32q-1 4 1 6','#12151c',2.5)+p('M103 12h4v4h-4zM22 12l6-3 3 4-6 3z','pol')+l('M52 18h52');
+const ARTE=[
+ [/Rev[oó]lver[^R]*usado/,revolver('mad')],[/Rev[oó]lver/,revolver('pol')],
+ [/Pistola/,p('M20 14h84v13H20z','aco')+p('M24 27h74v6H64l-3 3H45l-4 24q-9 4-20 0l8-27z','pol')+l('M46 36q-1 11 10 10l10-1 3-9','#2b303b',3)+l('M26 17v7M30 17v7M34 17v7M38 17v7','#12151c',1.6)+p('M98 10h4v4h-4zM22 11h7v3h-7z','pol')+l('M44 16h58')+l('M30 40l12 2M28 46l12 2M26 52l12 2','#8593a6')],
+ [/Submetralhadora/,p('M26 16h66v17H26z','pol')+p('M92 20h18v7H92z','aco')+p('M4 18h22v5H10v14H4z','aco')+p('M42 33h13l-5 24H37z','pol')+p('M66 33h11l3 29H69z','aco')+l('M55 36q4 8 11 3','#2b303b',3)+p('M32 11h50v5H32z','aco')+l('M28 19h62M72 24h16')],
+ [/Fuzil.*7\.62/,p('M2 22l26-3v14L8 44H2z','mad')+p('M28 18h40v15H28z','aco')+p('M68 19h24v12H68z','mad')+p('M92 22h26v5H92z','pol')+p('M68 15h34v4H68z','aco')+p('M54 33h13q2 16 14 25l-11 6q-15-13-16-31z','pol')+p('M34 33h10l-5 20H28z','mad')+p('M112 13h4v9h-4z','pol')+l('M30 21h60')],
+ [/Fuzil/,p('M2 20h16l10 3v9L12 42H2z','pol')+p('M28 18h38v15H28z','aco')+p('M66 19h30v13H66z','pol')+p('M96 23h22v5H96z','aco')+p('M36 11h24v7h-5v-3H41v3h-5z','pol')+p('M54 33h12l8 25-12 3z','pol')+p('M35 33h10l-5 20H29z','pol')+l('M70 23h22M70 27h22','#12151c',2)+l('M30 21h66')],
+ [/Moto esportiva/,roda(24,47,15)+roda(96,47,15)+p('M24 46l16-20 24-5 14-12 10 2-3 14 8 9-24 2-10 15H42z','azul')+p('M30 25l22-4 8 6-20 4z','pol')+p('M44 40h24l-7 12H48z','aco')+l('M86 24l10 23','#b9c3d0',4)+l('M80 12l8 2M46 28l30-6')],
+ [/Moto/,roda(24,47,15)+roda(96,47,15)+p('M34 31q10-10 26-7l18-3 8 14-20 3-8 9H42z','verm')+p('M24 26h34l4 6H32z','pol')+p('M46 41h20l-5 11H50z','aco')+l('M80 14l16 33M42 44l-18 3','#b9c3d0',4)+l('M72 14h14','#2b303b',4)+p('M82 17h10v9H82z','prata')],
+ [/Carro de luxo/,p('M4 47l6-14 22-4 18-13h30l20 15 16 5 2 13z','pol')+p('M38 29l14-10h14v10zM70 19h9l14 11H70z','azul')+l('M10 37h104','#efc96a',2)+roda(32,49,11)+roda(92,49,11)],
+ [/Carro/,p('M6 48V35l18-5 16-17h38l19 18 17 5v12z','prata')+p('M32 30l11-13h15v13zM62 17h15l13 13H62z','azul')+l('M60 30v18M46 36h8M68 36h8','#3b4556',2)+p('M108 37h6v5h-6z','verm')+roda(30,49,11)+roda(92,49,11)],
+ [/Jet ski/,p('M6 40h76l30-18-8 26-14 8H18z','azul')+p('M32 40l8-12h30l12 12z','pol')+p('M68 30l8-14h8l-2 18z','prata')+l('M70 15h18','#2b303b',4)+l('M4 60q10-8 20 0t20 0t20 0t20 0t20 0t16 0','#1d4ed8',3)]];
+function arte(){document.querySelectorAll('#app button:not([data-arte]),#app .card>b:not([data-arte])').forEach(el=>{el.dataset.arte=1;const a=ARTE.find(([r])=>r.test(el.textContent));
+ if(a)el.insertAdjacentHTML('afterbegin',`<svg class="arte" viewBox="0 0 120 70" aria-hidden="true">${a[1]}</svg>`)})}
+new MutationObserver(arte).observe(document.getElementById('app'),{childList:true,subtree:true});arte();

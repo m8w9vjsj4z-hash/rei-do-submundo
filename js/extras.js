@@ -52,7 +52,7 @@ function casa(){const n=S.life.house,carro=S.veh.some(v=>v==='carro'||v==='luxo'
  const predio=[
   `<rect x="100" y="80" width="120" height="70" fill="#8a5a3c"/><path d="M92 82L160 52L228 82Z" fill="#5d3a28"/>${jan(114,96)}<rect x="170" y="104" width="24" height="46" fill="#3a2418"/>`,
   `<rect x="90" y="60" width="140" height="90" fill="#c0693f"/><rect x="84" y="52" width="152" height="10" fill="#8a4a2c"/>${jan(104,72)}${jan(146,72)}${jan(198,72)}${jan(104,108)}<rect x="170" y="106" width="26" height="44" fill="#3a2418"/><path d="M110 40h60l-8 12h-44z" fill="#2e86c1"/>`,
-  `<rect x="96" y="26" width="128" height="124" fill="#d9d2c4"/>${[34,62,90].map(y=>jan(108,y,30,18)+jan(150,y,30,18)+jan(192,y,22,18)).join('')}<rect x="90" y="18" width="140" height="10" fill="#4cc4aa"/><rect x="148" y="118" width="26" height="32" fill="#333"/>`,
+  `<rect x="96" y="26" width="128" height="124" fill="#d9d2c4"/>${[34,62,90].map(y=>jan(108,y,30,18)+jan(150,y,30,18)+jan(192,y,22,18)).join('')}<rect x="90" y="18" width="140" height="10" fill="#ffc53d"/><rect x="148" y="118" width="26" height="32" fill="#333"/>`,
   `<rect x="60" y="62" width="180" height="88" fill="#efeae0"/><path d="M50 64L150 26L250 64Z" fill="#efc96a"/>${[76,110,170,204].map(x=>jan(x,78,24,26)).join('')}<rect x="138" y="104" width="26" height="46" fill="#5d3a28"/><ellipse cx="268" cy="166" rx="42" ry="10" fill="#3fd0e0"/><path d="M36 150q-2-40 6-60" stroke="#7a5a30" stroke-width="6" fill="none"/><circle cx="42" cy="86" r="20" fill="#2f8f56"/>`][n];
  return `<svg class="casa" viewBox="0 0 320 190" role="img" aria-label="${HOUSES[n][0]}"><rect width="320" height="190" fill="${S.clima==='chuva'?'#27343c':S.clima==='nublado'?'#3a4a55':'#2b5876'}"/><circle cx="282" cy="30" r="16" fill="${S.clima==='chuva'||S.clima==='nublado'?'#8899a4':'#ffd76a'}"/>${S.clima==='chuva'?'<path d="M20 20l-8 24M70 10l-8 24M130 24l-8 24M200 8l-8 24M250 30l-8 24M305 70l-8 24" stroke="#9fd0ff" stroke-width="2"/>':''}<rect y="150" width="320" height="40" fill="#4a4038"/>${predio}
  ${carro?`<g transform="translate(14 142)"><path d="M0 26q6-6 14-7l10-13h30l12 13q14 1 14 9v4H0z" fill="${S.veh.includes('luxo')?'#efc96a':'#c0392b'}"/><circle cx="17" cy="33" r="7" fill="#111"/><circle cx="62" cy="33" r="7" fill="#111"/></g>`:''}
@@ -69,9 +69,9 @@ const numerosView=()=>`<h2>Sua vida em números</h2>${card('Desde o começo',lin
 /* ---------- cartão para compartilhar ---------- */
 function cartao(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),img=new Image();
  const txt=(t,y,s,cor,fonte='Anton,Impact,sans-serif')=>{x.fillStyle=cor;x.font=`${s}px ${fonte}`;x.textAlign='center';x.fillText(t,540,y,980)};
- img.onload=()=>{x.fillStyle='#0c1112';x.fillRect(0,0,1080,1350);x.fillStyle='#172022';x.fillRect(270,190,540,540);x.drawImage(img,270,190,540,540);
-  txt('REI DO SUBMUNDO',130,80,'#4cc4aa');txt((S.nick+(S.nickname?', '+S.nickname:'')).toUpperCase(),840,86,'#f4ecde');txt(RANKS[S.rank]+' · '+FAV[S.fav][0],910,42,'#a6b4b3','sans-serif');
-  txt(R(S.money+S.clean+S.stash),1030,100,'#efc96a');txt(`${age()} anos · dia ${S.day} · ${S.life.gen}ª geração`,1100,40,'#f4ecde','sans-serif');txt(`${S.ach.length} conquistas · reputação ${S.resp}`,1160,40,'#f4ecde','sans-serif');txt(S.end?S.end.title:'A história continua',1260,56,'#4cc4aa');
+ img.onload=()=>{x.fillStyle='#14213d';x.fillRect(0,0,1080,1350);x.fillStyle='#1d4ed8';x.fillRect(270,190,540,540);x.drawImage(img,270,190,540,540);
+  txt('LAJE ALTA',130,80,'#ffc53d');txt((S.nick+(S.nickname?', '+S.nickname:'')).toUpperCase(),840,86,'#f4ecde');txt(RANKS[S.rank]+' · '+FAV[S.fav][0],910,42,'#a6b4b3','sans-serif');
+  txt(R(S.money+S.clean+S.stash),1030,100,'#efc96a');txt(`${age()} anos · dia ${S.day} · ${S.life.gen}ª geração`,1100,40,'#f4ecde','sans-serif');txt(`${S.ach.length} conquistas · reputação ${S.resp}`,1160,40,'#f4ecde','sans-serif');txt(S.end?S.end.title:'A história continua',1260,56,'#ffc53d');
   c.toBlob(async b=>{const f=new File([b],'minha-vida-de-cria.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}
    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Cartão baixado.')})};
